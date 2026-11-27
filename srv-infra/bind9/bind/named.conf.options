@@ -1,0 +1,19 @@
+options {
+    directory "/var/cache/bind";
+
+    // N'écoute que sur le LAN et en local
+    listen-on { 127.0.0.1; 10.10.20.10; };
+    listen-on-v6 { none; };
+
+    // Récursion réservée à nos réseaux internes (évite un résolveur ouvert)
+    allow-query     { 127.0.0.1; 10.10.0.0/16; };
+    allow-recursion { 127.0.0.1; 10.10.0.0/16; };
+    allow-transfer  { none; };
+
+    // Noms externes : transmis à des résolveurs publics
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    forward only;
+
+    dnssec-validation auto;
+    version "not disclosed";
+};

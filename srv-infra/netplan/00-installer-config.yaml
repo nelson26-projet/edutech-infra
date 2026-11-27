@@ -9,4 +9,5 @@ network:
         - to: default
           via: 10.10.20.1
       nameservers:
-        addresses: [8.8.8.8]   # temporaire, on pointera vers BIND9 ensuite
+        addresses: [10.10.20.10]   #point vers BIND9
+        search: [edutech.local]

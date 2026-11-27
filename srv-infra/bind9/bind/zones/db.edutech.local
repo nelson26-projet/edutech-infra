@@ -1,0 +1,25 @@
+$TTL 3600
+@   IN  SOA ns1.edutech.local. admin.edutech.local. (
+            2026112401  ; serial (AAAAMMJJNN, à incrémenter à chaque modification)
+            3600        ; refresh
+            900         ; retry
+            604800      ; expire
+            3600 )      ; minimum
+
+    IN  NS  ns1.edutech.local.
+
+; Serveurs et passerelles
+ns1         IN  A   10.10.20.10
+srv-infra   IN  A   10.10.20.10
+gw-fw       IN  A   10.10.20.1
+gw-dmz      IN  A   10.10.10.1
+gw-mgmt     IN  A   10.10.30.1
+srv-web     IN  A   10.10.10.10
+srv-mon     IN  A   10.10.30.10
+
+; Alias de services
+www         IN  CNAME srv-web
+ldap        IN  CNAME srv-infra
+files       IN  CNAME srv-infra
+print       IN  CNAME srv-infra
+grafana     IN  CNAME srv-mon
