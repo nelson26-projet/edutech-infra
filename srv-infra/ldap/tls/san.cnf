@@ -1,0 +1,2 @@
+subjectAltName = DNS:srv-infra.edutech.local, DNS:ldap.edutech.local, IP:10.10.20.10
+extendedKeyUsage = serverAuth
