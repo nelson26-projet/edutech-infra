@@ -1,0 +1,6 @@
+dn: cn=readonly,dc=edutech,dc=local
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: readonly
+description: Compte de lecture seule pour SSSD
+userPassword: HASH_GENERE_PAR_slappasswd
