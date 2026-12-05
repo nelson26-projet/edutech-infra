@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: "node"
+    static_configs:
+      - targets: ["10.10.30.1:9100"]
+        labels: { machine: "gw-fw" }
+      - targets: ["10.10.20.10:9100"]
+        labels: { machine: "srv-infra" }
+      - targets: ["10.10.10.10:9100"]
+        labels: { machine: "srv-web" }
+      - targets: ["10.10.30.10:9100"]
+        labels: { machine: "srv-mon" }

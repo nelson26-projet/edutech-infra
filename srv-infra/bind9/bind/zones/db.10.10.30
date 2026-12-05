@@ -1,0 +1,7 @@
+$TTL 3600
+@   IN  SOA ns1.edutech.local. admin.edutech.local. (
+            2026112401 3600 900 604800 3600 )
+    IN  NS  ns1.edutech.local.
+
+1   IN  PTR gw-mgmt.edutech.local.
+10  IN  PTR srv-mon.edutech.local.
