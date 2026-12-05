@@ -1,0 +1,13 @@
+[DEFAULT]
+# Ne jamais bannir la boucle locale ni le réseau de gestion
+ignoreip = 127.0.0.1/8 10.10.30.0/24
+bantime  = 1h
+findtime = 10m
+maxretry = 3
+banaction = nftables
+banaction_allports = nftables[type=allports]
+
+[sshd]
+enabled = true
+port    = ssh
+backend = systemd

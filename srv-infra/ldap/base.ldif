@@ -1,0 +1,80 @@
+# Creer les mot de passe avec 'slappasswd' et coller sur userPassword
+# --- Unités organisationnelles ---
+dn: ou=People,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Technique,ou=People,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: Technique
+
+dn: ou=Enseignants,ou=People,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: Enseignants
+
+dn: ou=Etudiants,ou=People,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: Etudiants
+
+dn: ou=Groups,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: Groups
+
+# --- Groupes POSIX ---
+dn: cn=techniques,ou=Groups,dc=edutech,dc=local
+objectClass: posixGroup
+cn: techniques
+gidNumber: 10001
+
+dn: cn=enseignants,ou=Groups,dc=edutech,dc=local
+objectClass: posixGroup
+cn: enseignants
+gidNumber: 10002
+
+dn: cn=etudiants,ou=Groups,dc=edutech,dc=local
+objectClass: posixGroup
+cn: etudiants
+gidNumber: 10003
+
+# --- Utilisateurs de test ---
+dn: uid=atech,ou=Technique,ou=People,dc=edutech,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: atech
+cn: Alex Technique
+sn: Technique
+givenName: Alex
+uidNumber: 10001
+gidNumber: 10001
+homeDirectory: /home/atech
+loginShell: /bin/bash
+userPassword: {SSHA}COLLEZ_VOTRE_HACHAGE
+
+dn: uid=pprof,ou=Enseignants,ou=People,dc=edutech,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: pprof
+cn: Paul Professeur
+sn: Professeur
+givenName: Paul
+uidNumber: 10002
+gidNumber: 10002
+homeDirectory: /home/pprof
+loginShell: /bin/bash
+userPassword: {SSHA}COLLEZ_VOTRE_HACHAGE
+
+dn: uid=eetud,ou=Etudiants,ou=People,dc=edutech,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: eetud
+cn: Emma Etudiante
+sn: Etudiante
+givenName: Emma
+uidNumber: 10003
+gidNumber: 10003
+homeDirectory: /home/eetud
+loginShell: /bin/bash
+userPassword: {SSHA}COLLEZ_VOTRE_HACHAGE

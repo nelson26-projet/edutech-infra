@@ -1,0 +1,19 @@
+zone "edutech.local" {
+    type master;
+    file "/etc/bind/zones/db.edutech.local";
+};
+
+zone "20.10.10.in-addr.arpa" {      // LAN
+    type master;
+    file "/etc/bind/zones/db.10.10.20";
+};
+
+zone "10.10.10.in-addr.arpa" {      // DMZ
+    type master;
+    file "/etc/bind/zones/db.10.10.10";
+};
+
+zone "30.10.10.in-addr.arpa" {      // MGMT
+    type master;
+    file "/etc/bind/zones/db.10.10.30";
+};
